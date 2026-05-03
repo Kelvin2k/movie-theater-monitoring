@@ -1,0 +1,16 @@
+global:
+  telegram_api_url: 'https://api.telegram.org'
+
+route:
+  receiver: 'telegram_alert'
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+  - name: 'telegram_alert'
+    telegram_configs:
+      - bot_token: '${TELEGRAM_TOKEN}'
+      - chat_id: ${TELEGRAM_BOT_ID}
+        api_url: 'https://api.telegram.org'
+        parse_mode: 'HTML'
